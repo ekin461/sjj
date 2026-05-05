@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HZ. MUHAMMED'İN HAYATI</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --accent: #f59e0b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+        .bg-text-container {
+            position: fixed; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: -1; overflow: hidden;
+        }
+
+        .bg-text {
+            font-family: 'Cinzel', serif; font-size: 8vw; font-weight: 900;
+            color: rgba(245, 158, 11, 0.08); text-align: center;
+            line-height: 1.2; text-transform: uppercase; user-select: none;
+            animation: pulse 8s infinite alternate;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.07; } 100% { transform: scale(1.1); opacity: 0.12; } }
+
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle, rgba(15,23,42,0) 0%, rgba(15,23,42,1) 80%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6.5rem); font-family: 'Cinzel', serif;
+            margin-bottom: 20px; color: var(--accent);
+            text-shadow: 0 0 40px rgba(245, 158, 11, 0.4);
+        }
+
+        .scroll-down { margin-top: 50px; font-size: 2.5rem; animation: bounce 2s infinite; cursor: pointer; color: var(--accent); }
+
+        .content-wrapper { padding: 80px 5%; }
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px; max-width: 1500px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border); padding: 30px 20px; border-radius: 25px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            overflow: hidden;
+        }
+
+        .card:hover { transform: translateY(-12px); border-color: var(--accent); background: rgba(255, 255, 255, 0.1); }
+        
+        .icon-box { font-size: 3rem; margin-bottom: 10px; color: var(--accent); }
+        
+        .card-preview-img { 
+            width: 100%; 
+            height: 150px; 
+            object-fit: contain; 
+            border-radius: 15px; 
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            background-color: rgba(0,0,0,0.2); 
+        }
+
+        .modal {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(30px);
+            display:none; justify-content:center; align-items:center; z-index: 9999;
+        }
+
+        .modal-inner {
+            background: #1e293b; padding: 40px; border-radius: 30px;
+            max-width: 800px; width: 90%; max-height: 85vh; overflow-y: auto;
+            position: relative; border: 1px solid var(--accent); text-align: left;
+        }
+
+        .modal-inner h2 { font-family: 'Cinzel', serif; color: var(--accent); margin-bottom: 20px; text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .modal-inner p { font-size: 1.05rem; line-height: 1.8; color: #e2e8f0; margin-bottom: 15px; }
+        
+        .modal-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain; 
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 2px solid var(--accent);
+        }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-15px);} 60% {transform: translateY(-7px);} }
+    </style>
+</head>
+<body>
+
+    <div class="bg-text-container">
+        <div class="bg-text">HZ. MUHAMMED<br>HAYATI</div>
+    </div>
+
+    <section class="hero">
+        <h1 data-aos="zoom-out">PEYGAMBERİMİZİN HAYATI</h1>
+        <p style="letter-spacing: 5px; opacity: 0.8;">Doğumundan vefatına kadar dönüm noktaları</p>
+        <div class="scroll-down" onclick="window.scrollTo(0, document.querySelector('.content-wrapper').offsetTop)">
+            <i class="fa-solid fa-angles-down"></i>
+        </div>
+    </section>
+
+    <div class="content-wrapper">
+        <div class="grid-container" id="cardGrid"></div>
+    </div>
+
+    <div class="modal" id="infoModal" onclick="closeModal()">
+        <div class="modal-inner" onclick="event.stopPropagation()">
+            <h2 id="mTitle"></h2>
+            <div id="mContent"></div>
+            <div style="text-align: center;">
+                <button onclick="closeModal()" style="margin-top:20px; padding:12px 40px; background:var(--accent); border:none; border-radius:50px; cursor:pointer; font-weight:bold; color: #000;">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        const events = [
+            {t: "Fil Vakası(570-571)", d: "Peygamberimiz'in doğumundan yaklaşık 50 gün önce gerçekleşmiştir. Yemen Valisi Ebrehe, Kabe'yi yıkmak amacıyla dev fillerle Mekke'ye yürümüştür. Ancak Allah, Ebabil kuşlarını göndererek orduyu helak etmiştir. Bu olay, gelecek olan kutlu doğumun bir habercisidir.", isEmoji: true, emoji: "🐘", img: "https://cdn.istiklal.com.tr/news/646863.jpg"},
+            {t: "Kutlu Doğum(571)", d: "Miladi 571 yılında, 20 Nisan'a denk gelen 12 Rebiülevvel Pazartesi sabahı Mekke'de dünyaya geldi. Babası Abdullah O doğmadan vefat etmişti. Doğumu sırasında dünyada büyük mucizeler görüldü; İran sarayının sütunları yıkıldı, Save gölü kurudu.", i: "fa-solid fa-baby", isSpecial: true, specialText: "Doğumu", img: "https://www.islamidavet.com/wp-content/uploads/2009/03/9bec4e23-cf6a-4df6-b3fb-b4317825babc.jpg.webp"}, 
+            {t: "Süt Anne Yanı(571)", d: "Mekke'nin havası bebekler için ağır olduğundan, gelenek üzerine Süt Anne Halime'ye verildi. 4 yaşına kadar bedeviler arasında, temiz bir hava ve kusursuz bir Arapça ile yetişti. Halime Hatun'un evi O'nun gelişiyle bereketle doldu.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoq7tU_p_WXsgIii-z8pJbxaLZDF0YVzOZ2g&s"},
+            {t: "Anne ve Dede Şefkati(575-577)", d: "6 yaşında annesi Hz. Amine'yi Medine dönüşü Ebva köyünde kaybetti. 8 yaşına kadar dedesi Abdülmuttalib'in himayesinde kaldı. Dedesi vefat ederken O'nu amcası Ebu Talib'e emanet etti.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMq0Zio49Pao2NhVPfiSB05GMw1zSzypaB-g&s"},
+            {t: "Ebu Talib ve İlk Yolculuk(579-580)", d: "Amcası Ebu Talib O'nu kendi çocuklarından ayırmadı. 12 yaşında amcasıyla gittiği Şam ticaret kervanında, Rahip Bahira O'ndaki peygamberlik işaretlerini ve bulutun O'nu gölgelediğini fark ederek amcasını uyardı.", i: "fa-solid fa-camel", img: "https://media.istockphoto.com/id/513492776/photo/camels-in-a-desert.jpg?s=612x612&w=0&k=20&c=5JjGfzDCE5ZpBQ2uPW5NRkErCPR9SqJYtpekQysiPdU="},
+            {t: "Gençlik ve Hilfü'l-Fudûl(591)", d: "20'li yaşlarında Mekke'de adaleti sağlamak ve haksızlığa uğrayan yabancı tüccarları korumak amacıyla kurulan Erdemliler Cemiyeti'ne (Hilfü'l-Fudûl) katıldı. Hayatı boyunca bu cemiyetteki adalet mücadelesinden gururla bahsetti.", i: "fa-solid fa-handshake-simple", img: "https://www.islamveihsan.com/wp-content/uploads//2021/07/hilful-fudul-ne-demek-181313.jpg"},
+            {t: "Muhammedü'l-Emin(595)", d: "Ticaret hayatındaki dürüstlüğü, verdiği sözleri tutması ve kimseyi aldatmaması nedeniyle Mekkeliler O'na 'El-Emin' (Güvenilir) adını verdiler. Düşmanları bile O'na eşyalarını emanet ederdi.", i: "fa-solid fa-shield-halved", img: "https://cdn.neoldu.com.tr/news/78947.jpg"},
+            {t: "Hz. Hatice ile İzdivaç(595-596)", d: "25 yaşında, dürüstlüğünden etkilendiği Hz. Hatice ile evlendi. Bu evlilikten Kasım, Abdullah, Zeynep, Rukiye, Ümmü Gülsüm ve Fatıma adında çocukları oldu. Hz. Hatice O'nun en büyük destekçisi oldu.", i: "fa-solid fa-ring", img: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQqY39KGK6nNY45oeTinFKMCJbZvziciePlA-wvNaERsOtiNPll"},
+            {t: "Kabe Hakemliği(605)", d: "35 yaşında Kabe tamir edilirken Hacerü'l-Esved taşını kimin yerine koyacağı kavgası çıktı. O, hırkasını yere serip taşı üzerine koydurdu ve her kabile reisinin hırkayı tutmasını sağlayarak savaşı önledi.", i: "fa-solid fa-gem", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0wbjC-nb30C8WuZKEw0HZdh9vNABeRAc0PW60rZblIV2eATOB"},
+            {t: "İlk Vahiy: İkra!(610)", d: "40 yaşında (610 yılı) Ramazan ayında Hira Mağarası'nda tefekkürdeyken Cebrail (as) gelerek 'Oku!' dedi. Alak suresinin ilk ayetleriyle nübüvvet (peygamberlik) vazifesi resmen başlamış oldu.", i: "fa-solid fa-book-quran", img: "https://ia.tmgrup.com.tr/45d9a6/0/0/0/0/0/0?u=https://i.tmgrup.com.tr/fikriyat/album/2021/02/05/1612510549036.jpg"},
+            {t: "Gizli Tebliğ Dönemi(610-613)", d: "İlk 3 yıl boyunca İslam'ı gizlice anlattı. İlk Müslümanlar eşi Hz. Hatice, dostu Hz. Ebubekir, amcasının oğlu Hz. Ali ve azatlı kölesi Hz. Zeyd oldu. Erkam'ın evi bu dönemde eğitim merkeziydi.", i: "fa-solid fa-user-shield", img: "https://www.islamveihsan.com/wp-content/uploads/2017/10/gizli_davet_1-702x336.jpg"},
+            {t: "Açık Davet ve Baskılar(613)", d: "Allah'ın emriyle Safa Tepesi'ne çıkarak halkı açıkça İslam'ı tebliğ etmeye başladı. Mekke'nin ileri gelenleri menfaatleri bozulacağı için şiddetle karşı çıktılar; Müslümanlara işkence ve boykot dönemi başladı.", i: "fa-solid fa-bullhorn", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShXLYnOKakjfZBHyNViDsYCKLW1jzLCQur8Q&s"},
+            {t: "Hüzün Yılı(620)", d: "Peygamberliğin 10. yılında önce amcası Ebu Talib, kısa süre sonra da eşi Hz. Hatice vefat etti. İki büyük koruyucusunu kaybeden Efendimiz için bu yıl 'Hüzün Yılı' olarak adlandırıldı.", i: "fa-solid fa-heart-broken", img: "https://www.islamveihsan.com/wp-content/uploads/2021/01/huzun-yili-nedir-kisaca-175436.jpg"},
+            {t: "İsra ve Miraç(621)", d: "Hüzün dolu günlerin ardından Allah, kulu Muhammed'i teselli etmek için gece vakti Mescid-i Aksa'ya (İsra), oradan da semalara ve ilahi huzura (Miraç) yükseltti. 5 vakit namaz bu gecede farz kılındı.", i: "fa-solid fa-moon", img: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTBhWRGmvzF6FHERodKF7KtldAzj849YVNa6CoiaAKj2yIiuuQ7"},
+            {t: "Kutlu Hicret(622)", d: "622 yılında Mekkelilerin suikast planı üzerine Hz. Ebubekir ile birlikte Medine've göç etti. Sevr Mağarası'ndaki mucizevi korumadan sonra ulaştığı Medine'de büyük bir coşkuyla karşılandı ve İslam devleti kuruldu.", i: "fa-solid fa-route", img: "https://img.kitapyurdu.com/v1/getImage/fn:12130609/wi:500/wh:12d74ab35"},
+            {t: "Bedir ve Uhud Savaşları(624-625)", d: "624'te Bedir'de Müslümanlar ilk büyük zaferini kazandı. 625'te Uhud'da okçuların yerini terk etmesiyle zor anlar yaşandı ancak Müslümanlar yılmadı. Bu savaşlar İslam'ın güçlenmesini sağladı.", i: "fa-solid fa-flag-checkered", img: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRHf3kcSSib-aHbm5UZVFoi_RxnZSfvE0g_fc4IIUcSbWqgrTyd"},
+            {t: "Hendek Savaşı(627)", d: "627 yılında Medine çevresine hendekler kazılarak yapılan savunma savaşıdır. Selman-ı Farisi'nin önerisiyle kazılan hendekler sayesinde müşrik ordusu şehre girememiş ve pes etmiştir.", i: "fa-solid fa-shield-cat", img: "https://www.islamveihsan.com/wp-content/uploads/2020/01/hendek-savasi-156702-m.jpg"},
+            {t: "Hudeybiye Barışı(628)", d: "628 yılında Müslümanlar ile Mekkeliler arasında yapılan barış antlaşmasıdır. Görünürde Müslümanların aleyhine gibi dursa da, İslam'ın resmen tanınmasını ve hızla yayılmasını sağlamıştır.", i: "fa-solid fa-handshake", img: "https://www.islamidavet.com/wp-content/uploads/2008/05/36c13a84-c9de-4f11-b7dc-a31c30999469.jpg.webp"},
+            {t: "Mekke'nin Fethi(630)", d: "630 yılında 10 bin kişilik orduyla Mekke'ye girildi. Hiç kan dökülmeden kazanılan bu fetihte Peygamberimiz genel af ilan etti. Kabe'deki putlar yıkıldı, tevhid inancı hakim oldu.", i: "fa-solid fa-mosque", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQND5jUAi_zojBQMpWV2OPzaGYWt66XOrxo1w&s"},
+            {t: "Veda Haccı(632)", d: "632 yılında 100 bini aşkın Müslüman ile son haccını yaptı. Veda Hutbesi'nde; kadın hakları, eşitlik, adalet ve cahiliye adetlerinin kaldırılması gibi evrensel mesajları tüm insanlığa miras bıraktı.", i: "fa-solid fa-kaaba", img: "https://i.pinimg.com/474x/18/fc/8c/18fc8cc8887e20f6299e470e5589ee6a.jpg"},
+            {t: "Peygamberimizin vefatı(632)", d: "632 yılında Medine'de rahatsızlandı. Son nefesinde 'Namazı gözetin' ve 'En Yüce Dosta (Refik-ı A'lâ)' diyerek vefat etti. Kabri Medine'de Mescid-i Nebevi'nin içindeki Ravza-i Mutahhara'dadır.", i: "fa-solid fa-dove", isSpecial: true, specialText: "Vefatı", img: "https://i.ytimg.com/vi/bji9bDOcB1Y/maxresdefault.jpg"},
+            {t: "Son", d: "Dinlediğiniz için teşekkürler.", i: "fa-solid fa-star", isSpecial: true, specialText: "EKİNCAN ÇOŞKUN, EGE SARP KANAT, HAMZA BAŞYEŞİL"}
+        ];
+
+        const grid = document.getElementById('cardGrid');
+        
+        events.forEach((ev, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', (index % 4) * 100);
+            
+            let visualHtml = '';
+            
+            if (ev.img) {
+                visualHtml = `<img src="${ev.img}" class="card-preview-img" alt="${ev.t}">`;
+            } else if (ev.isSpecial && ev.specialText === "Doğumu") {
+                visualHtml = `<i class="fa-solid fa-child icon-box"></i><p style="font-weight:600; color:var(--accent);">${ev.specialText}</p>`;
+            } else if (ev.isSpecial && ev.specialText === "Vefatı") {
+                visualHtml = `<i class="fa-solid fa-kaaba icon-box"></i><p style="font-weight:600; color:var(--accent);">${ev.specialText}</p>`;
+            } else if (ev.isSpecial && ev.specialText === "EKİNCAN ÇOŞKUN, EGE SARP KANAT, HAMZA BAŞYEŞİL") {
+                visualHtml = `<i class="fa-solid fa-users icon-box"></i><p style="font-weight:600; color:var(--accent);">${ev.specialText}</p>`;
+            } else {
+                visualHtml = ev.isEmoji ? `<span class="icon-box">${ev.emoji}</span>` : `<i class="${ev.i} icon-box"></i>`;
+            }
+            
+            card.innerHTML = `${visualHtml}<h3>${ev.t}</h3><p style="font-size:0.85rem; opacity:0.7;">Detaylı bilgi için tıklayın</p>`;
+            card.onclick = () => openModal(ev);
+            grid.appendChild(card);
+        });
+
+        function openModal(eventObj) {
+            document.getElementById('mTitle').innerText = eventObj.t;
+            
+            let contentHtml = '';
+            if (eventObj.img) {
+                contentHtml += `<img src="${eventObj.img}" class="modal-img" alt="${eventObj.t}">`;
+            }
+            contentHtml += `<p>${eventObj.d}</p>`;
+            
+            document.getElementById('mContent').innerHTML = contentHtml;
+            document.getElementById('infoModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
