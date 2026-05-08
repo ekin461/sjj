@@ -40,15 +40,39 @@
             height: 100vh; display: flex; flex-direction: column; 
             justify-content: center; align-items: center; text-align: center;
             background: radial-gradient(circle, rgba(15,23,42,0) 0%, rgba(15,23,42,1) 80%);
+            padding: 20px;
+        }
+
+        /* Yeni Eklenen Resim Tasarımı */
+        .hero-img-container {
+            margin-bottom: 30px;
+            position: relative;
+            data-aos: "zoom-in";
+        }
+
+        .hero-main-img {
+            width: 320px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+            backdrop-filter: blur(10px);
+            transition: 0.5s;
+        }
+
+        .hero-main-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.5);
         }
 
         .hero h1 {
             font-size: clamp(2.5rem, 8vw, 6.5rem); font-family: 'Cinzel', serif;
-            margin-bottom: 20px; color: var(--accent);
+            margin-bottom: 10px; color: var(--accent);
             text-shadow: 0 0 40px rgba(245, 158, 11, 0.4);
         }
 
-        .scroll-down { margin-top: 50px; font-size: 2.5rem; animation: bounce 2s infinite; cursor: pointer; color: var(--accent); }
+        .scroll-down { margin-top: 40px; font-size: 2.5rem; animation: bounce 2s infinite; cursor: pointer; color: var(--accent); }
 
         .content-wrapper { padding: 80px 5%; }
         .grid-container {
@@ -112,6 +136,13 @@
     </div>
 
     <section class="hero">
+        <div class="hero-img-container" data-aos="zoom-in">
+        <img src="img/f4dc0def-2a9d-480e-a58a-61d2de8789f8.jpg" alt="görsel 1" class="hero-main-img">
+        <img src="img/6b29ca45-d7f1-4e65-b785-300ad8177c3b.jpg" alt="Görsel 2" class="hero-main-img slider-img">
+        <img src="img/1c13bab5-135c-4b2f-923c-60d929326edd.jpg" alt="Görsel 3" class="hero-main-img slider-img">
+    </div>
+        </div>
+
         <h1 data-aos="zoom-out">PEYGAMBERİMİZİN HAYATI</h1>
         <p style="letter-spacing: 5px; opacity: 0.8;">Doğumundan vefatına kadar dönüm noktaları</p>
         <div class="scroll-down" onclick="window.scrollTo(0, document.querySelector('.content-wrapper').offsetTop)">
@@ -153,7 +184,7 @@
             {t: "Hüzün Yılı(620)", d: "Peygamberliğin 10. yılında önce amcası Ebu Talib, kısa süre sonra da eşi Hz. Hatice vefat etti. İki büyük koruyucusunu kaybeden Efendimiz için bu yıl 'Hüzün Yılı' olarak adlandırıldı.", i: "fa-solid fa-heart-broken", img: "https://www.islamveihsan.com/wp-content/uploads/2021/01/huzun-yili-nedir-kisaca-175436.jpg"},
             {t: "İsra ve Miraç(621)", d: "Hüzün dolu günlerin ardından Allah, kulu Muhammed'i teselli etmek için gece vakti Mescid-i Aksa'ya (İsra), oradan da semalara ve ilahi huzura (Miraç) yükseltti. 5 vakit namaz bu gecede farz kılındı.", i: "fa-solid fa-moon", img: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTBhWRGmvzF6FHERodKF7KtldAzj849YVNa6CoiaAKj2yIiuuQ7"},
             {t: "Kutlu Hicret(622)", d: "622 yılında Mekkelilerin suikast planı üzerine Hz. Ebubekir ile birlikte Medine've göç etti. Sevr Mağarası'ndaki mucizevi korumadan sonra ulaştığı Medine'de büyük bir coşkuyla karşılandı ve İslam devleti kuruldu.", i: "fa-solid fa-route", img: "https://img.kitapyurdu.com/v1/getImage/fn:12130609/wi:500/wh:12d74ab35"},
-            {t: "Mescid-i Nebevi'nin inşası", d: "Hicret'ten hemen sonra 622 yılında Medinede inşa edilen Mescid-i Nebevi, HZ.Muhhamed devesi  Kasva'nın çöktügü arazinin satın alınmasıya hayat bulmuştur. HZ.Peygamber ve sahabenin bizzat kerpiç taşıyarak  çalıştıgı bu yapı;hurma kütüklerinden sütünları ve  hurma dallarından çatısıyla  son derece sade bir mimariye sahiptir. Sade bir mimarıya sahipti. Sadece bir ibdatehane digil,aynı zamanda islamın ilk egitim merkezi olan suffe'yi ve devlet yönetimini içinde barındıran çok amaçlı bir islam tarihinin temel taşını oluşturmuştur.", i: "fa-solid fa-book-quran", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6H5XxqmmGjr2yZH6Fa9p5ByEUAS7SmnHbiw&s"},  
+            {t: "Mescid-i Nebevi'nin inşası", d: "Hicret'ten hemen sonra 622 yılında Medinede inşa edilen Mescid-i Nebevi, HZ.Muhhamed devesi Kasva'nın çöktügü arazinin satın alınmasıya hayat bulmuştur. HZ.Peygamber ve sahabenin bizzat kerpiç taşıyarak çalıştığı bu yapı;hurma kütüklerinden sütünları ve hurma dallarından çatısıyla son derece sade bir mimariye sahiptir. Sade bir mimarıya sahipti. Sadece bir ibdatehane digil,aynı zamanda islamın ilk egitim merkezi olan suffe'yi ve devlet yönetimini içinde barındıran çok amaçlı bir islam tarihinin temel taşını oluşturmuştur.", i: "fa-solid fa-book-quran", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6H5XxqmmGjr2yZH6Fa9p5ByEUAS7SmnHbiw&s"},  
             {t: "Bedir ve Uhud Savaşları(624-625)", d: "624'te Bedir'de Müslümanlar ilk büyük zaferini kazandı. 625'te Uhud'da okçuların yerini terk etmesiyle zor anlar yaşandı ancak Müslümanlar yılmadı. Bu savaşlar İslam'ın güçlenmesini sağladı.", i: "fa-solid fa-flag-checkered", img: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRHf3kcSSib-aHbm5UZVFoi_RxnZSfvE0g_fc4IIUcSbWqgrTyd"},
             {t: "Hendek Savaşı(627)", d: "627 yılında Medine çevresine hendekler kazılarak yapılan savunma savaşıdır. Selman-ı Farisi'nin önerisiyle kazılan hendekler sayesinde müşrik ordusu şehre girememiş ve pes etmiştir.", i: "fa-solid fa-shield-cat", img: "https://www.islamveihsan.com/wp-content/uploads/2020/01/hendek-savasi-156702-m.jpg"},
             {t: "Hudeybiye Barışı(628)", d: "628 yılında Müslümanlar ile Mekkeliler arasında yapılan barış antlaşmasıdır. Görünürde Müslümanların aleyhine gibi dursa da, İslam'ın resmen tanınmasını ve hızla yayılmasını sağlamıştır.", i: "fa-solid fa-handshake", img: "https://www.islamidavet.com/wp-content/uploads/2008/05/36c13a84-c9de-4f11-b7dc-a31c30999469.jpg.webp"},
